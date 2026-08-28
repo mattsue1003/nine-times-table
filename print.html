@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
+<title>九九乘法棋盤 紙本版（A4 列印，橫式棋盤＋直式題卡）</title>
+<style>
+@page landscapePage { size: 297mm 210mm; margin: 0; }
+@page { size: 210mm 297mm; margin: 0; }
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#5B3B2E;background:#ddd}
+@media print{body{background:#fff}.toolbar{display:none}}
+.page.land{page:landscapePage;width:297mm;height:210mm;padding:11mm 12mm 9mm;display:flex;gap:9mm;page-break-after:always;position:relative;overflow:hidden;background:#fff;margin:0 auto 6mm}
+.side{width:58mm;flex:none;display:flex;flex-direction:column}
+.kicker{display:inline-block;background:#5B3B2E;color:#fff;font-size:8pt;font-weight:700;letter-spacing:.15em;padding:2mm 3mm;border-radius:2mm;width:fit-content;margin-bottom:3mm}
+.side h1{margin:0;font-size:16pt;font-weight:900;line-height:1.25}
+.side .sub{margin:3mm 0 4mm;font-size:9pt;color:#8A7368;line-height:1.55}
+.legend{background:#F0DDD1;border-radius:3mm;padding:4mm;margin-top:auto}
+.lg-row{display:flex;align-items:center;gap:2.5mm;font-size:9.5pt;font-weight:700;margin-bottom:2mm}
+.sym{width:6mm;height:6mm;border-radius:50%;flex:none;position:relative}
+.sym.o{border:1.4mm solid #028090}
+.sym.x{color:#E8552D}
+.sym.x::before,.sym.x::after{content:'';position:absolute;top:50%;left:50%;width:6.6mm;height:1.4mm;background:#E8552D;border-radius:1mm}
+.sym.x::before{transform:translate(-50%,-50%) rotate(45deg)}
+.sym.x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.lg-note{font-size:8pt;color:#5B3B2E;line-height:1.6;margin:2mm 0 0}
+.mini{font-size:7.5pt;color:#8A7368;margin-top:4mm}
+.boardarea{flex:1;display:flex;align-items:center;justify-content:center}
+.page.land footer{position:absolute;bottom:5mm;left:12mm;right:12mm;text-align:center;font-size:7.5pt;color:#8A7368}
+
+.page.port{width:210mm;height:297mm;padding:14mm 11mm 12mm;position:relative;page-break-after:always;overflow:hidden;background:#fff;margin:0 auto 6mm}
+.page.port h2{margin:0 0 4mm;font-size:12pt}.page.port h2 span{font-weight:400;font-size:8.5pt;color:#8A7368;margin-left:2mm}
+.grid{display:grid;grid-template-columns:repeat(4,45mm);grid-auto-rows:37mm;justify-content:center;border-top:.4pt dashed #B8A093;border-left:.4pt dashed #B8A093}
+.card{border-right:.4pt dashed #B8A093;border-bottom:.4pt dashed #B8A093;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm}
+.card b{font-size:26pt;font-weight:900;color:#222;letter-spacing:.04em;border:1.2pt solid #E6D6CC;border-radius:3mm;width:36mm;height:22mm;display:flex;align-items:center;justify-content:center}
+.card small{font-size:7pt;color:#8A7368}
+.page.port footer{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:7.5pt;color:#8A7368}
+.rules h1{margin:0;font-size:20pt;font-weight:900}
+.rules .sub{margin:2mm 0 5mm;font-size:9.5pt;color:#8A7368}
+.rules h3{margin:5mm 0 1.5mm;font-size:12.5pt;border-left:1.5mm solid #F4A93C;padding-left:2.5mm}
+.rules p,.rules li{font-size:10.5pt;line-height:1.65;margin:0}
+.rules ol,.rules ul{margin:0;padding-left:6mm}
+.rules .box{margin-top:6mm;background:#F0DDD1;border-radius:3mm;padding:4mm 5mm;font-size:10pt;line-height:1.6}
+.toolbar{position:sticky;top:0;background:#5B3B2E;color:#fff;padding:10px;text-align:center;font-size:14px;z-index:9}
+.toolbar button{font:inherit;background:#F4A93C;border:0;border-radius:8px;padding:6px 16px;font-weight:700;cursor:pointer;margin-left:8px}
+</style></head><body>
+<div class="toolbar">共 7 頁：橫式棋盤 2 頁（棋盤 A／進階）＋直式題卡 4 頁＋玩法說明 1 頁。列印時請選「無邊界」、100% 縮放，讓瀏覽器依內容自動切換橫直向。<button onclick="print()">列印 / 存成 PDF</button></div>
+
+<section class="page land">
+  <aside class="side">
+    <div class="kicker">棋盤 A</div>
+    <h1>九九乘法棋盤</h1>
+    <p class="sub">找到「橫排 × 直排」交會的格子，畫上你的記號；橫排 × 直排 ＝ 格子裡的數字。</p>
+    <div class="legend"><div class="lg-row"><span class="sym o"></span><span>玩家 1：畫圈圈 ○</span></div>
+<div class="lg-row"><span class="sym x"></span><span>玩家 2：畫叉叉 ✕</span></div>
+<p class="lg-note">棋盤護貝後，用白板筆／彩色筆直接在格子上畫記號，比擺放棋子更好操作，擦掉可重複使用。</p></div>
+    <div class="mini">同一套規則，紙本／網頁可交替使用。</div>
+  </aside>
+  <div class="boardarea"><svg viewBox="0 0 194.9 164.8" width="194.9mm" height="164.8mm" xmlns="http://www.w3.org/2000/svg" style="overflow:visible" font-family="Noto Sans CJK TC, Noto Sans TC, Microsoft JhengHei, sans-serif">
+<rect x="0.8" y="0.8" width="193.3" height="163.2" rx="5" fill="#F4D7C9" stroke="#DDB09E" stroke-width="1.6"/>
+<text x="27.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">1</text>
+<text x="44.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">2</text>
+<text x="61.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">3</text>
+<text x="78.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">4</text>
+<text x="95.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">5</text>
+<text x="112.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">6</text>
+<text x="129.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">7</text>
+<text x="146.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">8</text>
+<text x="163.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">9</text>
+<text x="180.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">10</text>
+<text x="9.05" y="24.67" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">1</text>
+<polygon points="35.36,17.88 35.36,27.05 27.42,31.64 19.48,27.05 19.48,17.88 27.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="27.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">1</text>
+<polygon points="52.36,17.88 52.36,27.05 44.42,31.64 36.48,27.05 36.48,17.88 44.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="44.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">2</text>
+<polygon points="69.36,17.88 69.36,27.05 61.42,31.64 53.48,27.05 53.48,17.88 61.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="61.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">3</text>
+<polygon points="86.36,17.88 86.36,27.05 78.42,31.64 70.48,27.05 70.48,17.88 78.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="78.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">4</text>
+<polygon points="103.36,17.88 103.36,27.05 95.42,31.64 87.48,27.05 87.48,17.88 95.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="95.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">5</text>
+<polygon points="120.36,17.88 120.36,27.05 112.42,31.64 104.48,27.05 104.48,17.88 112.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="112.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">6</text>
+<polygon points="137.36,17.88 137.36,27.05 129.42,31.64 121.48,27.05 121.48,17.88 129.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="129.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">7</text>
+<polygon points="154.36,17.88 154.36,27.05 146.42,31.64 138.48,27.05 138.48,17.88 146.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="146.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">8</text>
+<polygon points="171.36,17.88 171.36,27.05 163.42,31.64 155.48,27.05 155.48,17.88 163.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="163.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">9</text>
+<polygon points="188.36,17.88 188.36,27.05 180.42,31.64 172.48,27.05 172.48,17.88 180.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="180.42" y="24.37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">10</text>
+<text x="17.55" y="38.87" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">2</text>
+<polygon points="43.86,32.09 43.86,41.26 35.92,45.84 27.98,41.26 27.98,32.09 35.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="35.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">2</text>
+<polygon points="60.86,32.09 60.86,41.26 52.92,45.84 44.98,41.26 44.98,32.09 52.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="52.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">4</text>
+<polygon points="77.86,32.09 77.86,41.26 69.92,45.84 61.98,41.26 61.98,32.09 69.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="69.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">6</text>
+<polygon points="94.86,32.09 94.86,41.26 86.92,45.84 78.98,41.26 78.98,32.09 86.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="86.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">8</text>
+<polygon points="111.86,32.09 111.86,41.26 103.92,45.84 95.98,41.26 95.98,32.09 103.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="103.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">10</text>
+<polygon points="128.86,32.09 128.86,41.26 120.92,45.84 112.98,41.26 112.98,32.09 120.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="120.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">12</text>
+<polygon points="145.86,32.09 145.86,41.26 137.92,45.84 129.98,41.26 129.98,32.09 137.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="137.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">14</text>
+<polygon points="162.86,32.09 162.86,41.26 154.92,45.84 146.98,41.26 146.98,32.09 154.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="154.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">16</text>
+<polygon points="179.86,32.09 179.86,41.26 171.92,45.84 163.98,41.26 163.98,32.09 171.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="171.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">18</text>
+<polygon points="196.86,32.09 196.86,41.26 188.92,45.84 180.98,41.26 180.98,32.09 188.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="188.92" y="38.57" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">20</text>
+<text x="9.05" y="53.07" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">3</text>
+<polygon points="35.36,46.29 35.36,55.46 27.42,60.04 19.48,55.46 19.48,46.29 27.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="27.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">3</text>
+<polygon points="52.36,46.29 52.36,55.46 44.42,60.04 36.48,55.46 36.48,46.29 44.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="44.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">6</text>
+<polygon points="69.36,46.29 69.36,55.46 61.42,60.04 53.48,55.46 53.48,46.29 61.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="61.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">9</text>
+<polygon points="86.36,46.29 86.36,55.46 78.42,60.04 70.48,55.46 70.48,46.29 78.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="78.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">12</text>
+<polygon points="103.36,46.29 103.36,55.46 95.42,60.04 87.48,55.46 87.48,46.29 95.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="95.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">15</text>
+<polygon points="120.36,46.29 120.36,55.46 112.42,60.04 104.48,55.46 104.48,46.29 112.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="112.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">18</text>
+<polygon points="137.36,46.29 137.36,55.46 129.42,60.04 121.48,55.46 121.48,46.29 129.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="129.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">21</text>
+<polygon points="154.36,46.29 154.36,55.46 146.42,60.04 138.48,55.46 138.48,46.29 146.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="146.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">24</text>
+<polygon points="171.36,46.29 171.36,55.46 163.42,60.04 155.48,55.46 155.48,46.29 163.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="163.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">27</text>
+<polygon points="188.36,46.29 188.36,55.46 180.42,60.04 172.48,55.46 172.48,46.29 180.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="180.42" y="52.77" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">30</text>
+<text x="17.55" y="67.28" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">4</text>
+<polygon points="43.86,60.49 43.86,69.66 35.92,74.25 27.98,69.66 27.98,60.49 35.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="35.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">4</text>
+<polygon points="60.86,60.49 60.86,69.66 52.92,74.25 44.98,69.66 44.98,60.49 52.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="52.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">8</text>
+<polygon points="77.86,60.49 77.86,69.66 69.92,74.25 61.98,69.66 61.98,60.49 69.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="69.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">12</text>
+<polygon points="94.86,60.49 94.86,69.66 86.92,74.25 78.98,69.66 78.98,60.49 86.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="86.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">16</text>
+<polygon points="111.86,60.49 111.86,69.66 103.92,74.25 95.98,69.66 95.98,60.49 103.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="103.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">20</text>
+<polygon points="128.86,60.49 128.86,69.66 120.92,74.25 112.98,69.66 112.98,60.49 120.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="120.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">24</text>
+<polygon points="145.86,60.49 145.86,69.66 137.92,74.25 129.98,69.66 129.98,60.49 137.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="137.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">28</text>
+<polygon points="162.86,60.49 162.86,69.66 154.92,74.25 146.98,69.66 146.98,60.49 154.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="154.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">32</text>
+<polygon points="179.86,60.49 179.86,69.66 171.92,74.25 163.98,69.66 163.98,60.49 171.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="171.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">36</text>
+<polygon points="196.86,60.49 196.86,69.66 188.92,74.25 180.98,69.66 180.98,60.49 188.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="188.92" y="66.98" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">40</text>
+<text x="9.05" y="81.48" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">5</text>
+<polygon points="35.36,74.70 35.36,83.86 27.42,88.45 19.48,83.86 19.48,74.70 27.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="27.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">5</text>
+<polygon points="52.36,74.70 52.36,83.86 44.42,88.45 36.48,83.86 36.48,74.70 44.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="44.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">10</text>
+<polygon points="69.36,74.70 69.36,83.86 61.42,88.45 53.48,83.86 53.48,74.70 61.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="61.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">15</text>
+<polygon points="86.36,74.70 86.36,83.86 78.42,88.45 70.48,83.86 70.48,74.70 78.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="78.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">20</text>
+<polygon points="103.36,74.70 103.36,83.86 95.42,88.45 87.48,83.86 87.48,74.70 95.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="95.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">25</text>
+<polygon points="120.36,74.70 120.36,83.86 112.42,88.45 104.48,83.86 104.48,74.70 112.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="112.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">30</text>
+<polygon points="137.36,74.70 137.36,83.86 129.42,88.45 121.48,83.86 121.48,74.70 129.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="129.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">35</text>
+<polygon points="154.36,74.70 154.36,83.86 146.42,88.45 138.48,83.86 138.48,74.70 146.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="146.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">40</text>
+<polygon points="171.36,74.70 171.36,83.86 163.42,88.45 155.48,83.86 155.48,74.70 163.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="163.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">45</text>
+<polygon points="188.36,74.70 188.36,83.86 180.42,88.45 172.48,83.86 172.48,74.70 180.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="180.42" y="81.18" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">50</text>
+<text x="17.55" y="95.68" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">6</text>
+<polygon points="43.86,88.90 43.86,98.07 35.92,102.65 27.98,98.07 27.98,88.90 35.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="35.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">6</text>
+<polygon points="60.86,88.90 60.86,98.07 52.92,102.65 44.98,98.07 44.98,88.90 52.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="52.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">12</text>
+<polygon points="77.86,88.90 77.86,98.07 69.92,102.65 61.98,98.07 61.98,88.90 69.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="69.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">18</text>
+<polygon points="94.86,88.90 94.86,98.07 86.92,102.65 78.98,98.07 78.98,88.90 86.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="86.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">24</text>
+<polygon points="111.86,88.90 111.86,98.07 103.92,102.65 95.98,98.07 95.98,88.90 103.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="103.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">30</text>
+<polygon points="128.86,88.90 128.86,98.07 120.92,102.65 112.98,98.07 112.98,88.90 120.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="120.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">36</text>
+<polygon points="145.86,88.90 145.86,98.07 137.92,102.65 129.98,98.07 129.98,88.90 137.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="137.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">42</text>
+<polygon points="162.86,88.90 162.86,98.07 154.92,102.65 146.98,98.07 146.98,88.90 154.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="154.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">48</text>
+<polygon points="179.86,88.90 179.86,98.07 171.92,102.65 163.98,98.07 163.98,88.90 171.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="171.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">54</text>
+<polygon points="196.86,88.90 196.86,98.07 188.92,102.65 180.98,98.07 180.98,88.90 188.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="188.92" y="95.38" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">60</text>
+<text x="9.05" y="109.89" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">7</text>
+<polygon points="35.36,103.10 35.36,112.27 27.42,116.85 19.48,112.27 19.48,103.10 27.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="27.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">7</text>
+<polygon points="52.36,103.10 52.36,112.27 44.42,116.85 36.48,112.27 36.48,103.10 44.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="44.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">14</text>
+<polygon points="69.36,103.10 69.36,112.27 61.42,116.85 53.48,112.27 53.48,103.10 61.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="61.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">21</text>
+<polygon points="86.36,103.10 86.36,112.27 78.42,116.85 70.48,112.27 70.48,103.10 78.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="78.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">28</text>
+<polygon points="103.36,103.10 103.36,112.27 95.42,116.85 87.48,112.27 87.48,103.10 95.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="95.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">35</text>
+<polygon points="120.36,103.10 120.36,112.27 112.42,116.85 104.48,112.27 104.48,103.10 112.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="112.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">42</text>
+<polygon points="137.36,103.10 137.36,112.27 129.42,116.85 121.48,112.27 121.48,103.10 129.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="129.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">49</text>
+<polygon points="154.36,103.10 154.36,112.27 146.42,116.85 138.48,112.27 138.48,103.10 146.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="146.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">56</text>
+<polygon points="171.36,103.10 171.36,112.27 163.42,116.85 155.48,112.27 155.48,103.10 163.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="163.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">63</text>
+<polygon points="188.36,103.10 188.36,112.27 180.42,116.85 172.48,112.27 172.48,103.10 180.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="180.42" y="109.59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">70</text>
+<text x="17.55" y="124.09" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">8</text>
+<polygon points="43.86,117.30 43.86,126.47 35.92,131.06 27.98,126.47 27.98,117.30 35.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="35.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">8</text>
+<polygon points="60.86,117.30 60.86,126.47 52.92,131.06 44.98,126.47 44.98,117.30 52.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="52.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">16</text>
+<polygon points="77.86,117.30 77.86,126.47 69.92,131.06 61.98,126.47 61.98,117.30 69.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="69.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">24</text>
+<polygon points="94.86,117.30 94.86,126.47 86.92,131.06 78.98,126.47 78.98,117.30 86.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="86.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">32</text>
+<polygon points="111.86,117.30 111.86,126.47 103.92,131.06 95.98,126.47 95.98,117.30 103.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="103.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">40</text>
+<polygon points="128.86,117.30 128.86,126.47 120.92,131.06 112.98,126.47 112.98,117.30 120.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="120.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">48</text>
+<polygon points="145.86,117.30 145.86,126.47 137.92,131.06 129.98,126.47 129.98,117.30 137.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="137.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">56</text>
+<polygon points="162.86,117.30 162.86,126.47 154.92,131.06 146.98,126.47 146.98,117.30 154.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="154.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">64</text>
+<polygon points="179.86,117.30 179.86,126.47 171.92,131.06 163.98,126.47 163.98,117.30 171.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="171.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">72</text>
+<polygon points="196.86,117.30 196.86,126.47 188.92,131.06 180.98,126.47 180.98,117.30 188.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="188.92" y="123.79" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">80</text>
+<text x="9.05" y="138.29" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">9</text>
+<polygon points="35.36,131.51 35.36,140.68 27.42,145.26 19.48,140.68 19.48,131.51 27.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="27.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">9</text>
+<polygon points="52.36,131.51 52.36,140.68 44.42,145.26 36.48,140.68 36.48,131.51 44.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="44.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">18</text>
+<polygon points="69.36,131.51 69.36,140.68 61.42,145.26 53.48,140.68 53.48,131.51 61.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="61.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">27</text>
+<polygon points="86.36,131.51 86.36,140.68 78.42,145.26 70.48,140.68 70.48,131.51 78.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="78.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">36</text>
+<polygon points="103.36,131.51 103.36,140.68 95.42,145.26 87.48,140.68 87.48,131.51 95.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="95.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">45</text>
+<polygon points="120.36,131.51 120.36,140.68 112.42,145.26 104.48,140.68 104.48,131.51 112.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="112.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">54</text>
+<polygon points="137.36,131.51 137.36,140.68 129.42,145.26 121.48,140.68 121.48,131.51 129.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="129.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">63</text>
+<polygon points="154.36,131.51 154.36,140.68 146.42,145.26 138.48,140.68 138.48,131.51 146.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="146.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">72</text>
+<polygon points="171.36,131.51 171.36,140.68 163.42,145.26 155.48,140.68 155.48,131.51 163.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="163.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">81</text>
+<polygon points="188.36,131.51 188.36,140.68 180.42,145.26 172.48,140.68 172.48,131.51 180.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="180.42" y="137.99" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">90</text>
+<text x="17.55" y="152.49" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">10</text>
+<polygon points="43.86,145.71 43.86,154.88 35.92,159.46 27.98,154.88 27.98,145.71 35.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="35.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">10</text>
+<polygon points="60.86,145.71 60.86,154.88 52.92,159.46 44.98,154.88 44.98,145.71 52.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="52.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">20</text>
+<polygon points="77.86,145.71 77.86,154.88 69.92,159.46 61.98,154.88 61.98,145.71 69.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="69.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">30</text>
+<polygon points="94.86,145.71 94.86,154.88 86.92,159.46 78.98,154.88 78.98,145.71 86.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="86.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">40</text>
+<polygon points="111.86,145.71 111.86,154.88 103.92,159.46 95.98,154.88 95.98,145.71 103.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="103.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">50</text>
+<polygon points="128.86,145.71 128.86,154.88 120.92,159.46 112.98,154.88 112.98,145.71 120.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="120.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">60</text>
+<polygon points="145.86,145.71 145.86,154.88 137.92,159.46 129.98,154.88 129.98,145.71 137.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="137.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">70</text>
+<polygon points="162.86,145.71 162.86,154.88 154.92,159.46 146.98,154.88 146.98,145.71 154.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="154.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">80</text>
+<polygon points="179.86,145.71 179.86,154.88 171.92,159.46 163.98,154.88 163.98,145.71 171.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="171.92" y="152.19" text-anchor="middle" font-size="5.6" font-weight="700" fill="#5B3B2E">90</text>
+<polygon points="196.86,145.71 196.86,154.88 188.92,159.46 180.98,154.88 180.98,145.71 188.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="188.92" y="152.19" text-anchor="middle" font-size="4.8" font-weight="700" fill="#5B3B2E">100</text>
+</svg></div>
+  <footer>九九乘法棋盤 紙本版 ・ 愛迪樂健康促進團隊</footer>
+</section>
+<section class="page land">
+  <aside class="side">
+    <div class="kicker">棋盤 B・進階</div>
+    <h1>九九乘法棋盤（進階空白版）</h1>
+    <p class="sub">格子裡沒有答案，先算出來再畫記號。可對照棋盤 A 核對。</p>
+    <div class="legend"><div class="lg-row"><span class="sym o"></span><span>玩家 1：畫圈圈 ○</span></div>
+<div class="lg-row"><span class="sym x"></span><span>玩家 2：畫叉叉 ✕</span></div>
+<p class="lg-note">棋盤護貝後，用白板筆／彩色筆直接在格子上畫記號，比擺放棋子更好操作，擦掉可重複使用。</p></div>
+    <div class="mini">同一套規則，紙本／網頁可交替使用。</div>
+  </aside>
+  <div class="boardarea"><svg viewBox="0 0 194.9 164.8" width="194.9mm" height="164.8mm" xmlns="http://www.w3.org/2000/svg" style="overflow:visible" font-family="Noto Sans CJK TC, Noto Sans TC, Microsoft JhengHei, sans-serif">
+<rect x="0.8" y="0.8" width="193.3" height="163.2" rx="5" fill="#F4D7C9" stroke="#DDB09E" stroke-width="1.6"/>
+<text x="27.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">1</text>
+<text x="44.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">2</text>
+<text x="61.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">3</text>
+<text x="78.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">4</text>
+<text x="95.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">5</text>
+<text x="112.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">6</text>
+<text x="129.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">7</text>
+<text x="146.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">8</text>
+<text x="163.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">9</text>
+<text x="180.42" y="9.36" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">10</text>
+<text x="9.05" y="24.67" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">1</text>
+<polygon points="35.36,17.88 35.36,27.05 27.42,31.64 19.48,27.05 19.48,17.88 27.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="52.36,17.88 52.36,27.05 44.42,31.64 36.48,27.05 36.48,17.88 44.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="69.36,17.88 69.36,27.05 61.42,31.64 53.48,27.05 53.48,17.88 61.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="86.36,17.88 86.36,27.05 78.42,31.64 70.48,27.05 70.48,17.88 78.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="103.36,17.88 103.36,27.05 95.42,31.64 87.48,27.05 87.48,17.88 95.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="120.36,17.88 120.36,27.05 112.42,31.64 104.48,27.05 104.48,17.88 112.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="137.36,17.88 137.36,27.05 129.42,31.64 121.48,27.05 121.48,17.88 129.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="154.36,17.88 154.36,27.05 146.42,31.64 138.48,27.05 138.48,17.88 146.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="171.36,17.88 171.36,27.05 163.42,31.64 155.48,27.05 155.48,17.88 163.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="188.36,17.88 188.36,27.05 180.42,31.64 172.48,27.05 172.48,17.88 180.42,13.30" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="17.55" y="38.87" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">2</text>
+<polygon points="43.86,32.09 43.86,41.26 35.92,45.84 27.98,41.26 27.98,32.09 35.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="60.86,32.09 60.86,41.26 52.92,45.84 44.98,41.26 44.98,32.09 52.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="77.86,32.09 77.86,41.26 69.92,45.84 61.98,41.26 61.98,32.09 69.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="94.86,32.09 94.86,41.26 86.92,45.84 78.98,41.26 78.98,32.09 86.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="111.86,32.09 111.86,41.26 103.92,45.84 95.98,41.26 95.98,32.09 103.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="128.86,32.09 128.86,41.26 120.92,45.84 112.98,41.26 112.98,32.09 120.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="145.86,32.09 145.86,41.26 137.92,45.84 129.98,41.26 129.98,32.09 137.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="162.86,32.09 162.86,41.26 154.92,45.84 146.98,41.26 146.98,32.09 154.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="179.86,32.09 179.86,41.26 171.92,45.84 163.98,41.26 163.98,32.09 171.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="196.86,32.09 196.86,41.26 188.92,45.84 180.98,41.26 180.98,32.09 188.92,27.50" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="9.05" y="53.07" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">3</text>
+<polygon points="35.36,46.29 35.36,55.46 27.42,60.04 19.48,55.46 19.48,46.29 27.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="52.36,46.29 52.36,55.46 44.42,60.04 36.48,55.46 36.48,46.29 44.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="69.36,46.29 69.36,55.46 61.42,60.04 53.48,55.46 53.48,46.29 61.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="86.36,46.29 86.36,55.46 78.42,60.04 70.48,55.46 70.48,46.29 78.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="103.36,46.29 103.36,55.46 95.42,60.04 87.48,55.46 87.48,46.29 95.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="120.36,46.29 120.36,55.46 112.42,60.04 104.48,55.46 104.48,46.29 112.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="137.36,46.29 137.36,55.46 129.42,60.04 121.48,55.46 121.48,46.29 129.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="154.36,46.29 154.36,55.46 146.42,60.04 138.48,55.46 138.48,46.29 146.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="171.36,46.29 171.36,55.46 163.42,60.04 155.48,55.46 155.48,46.29 163.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="188.36,46.29 188.36,55.46 180.42,60.04 172.48,55.46 172.48,46.29 180.42,41.71" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="17.55" y="67.28" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">4</text>
+<polygon points="43.86,60.49 43.86,69.66 35.92,74.25 27.98,69.66 27.98,60.49 35.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="60.86,60.49 60.86,69.66 52.92,74.25 44.98,69.66 44.98,60.49 52.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="77.86,60.49 77.86,69.66 69.92,74.25 61.98,69.66 61.98,60.49 69.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="94.86,60.49 94.86,69.66 86.92,74.25 78.98,69.66 78.98,60.49 86.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="111.86,60.49 111.86,69.66 103.92,74.25 95.98,69.66 95.98,60.49 103.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="128.86,60.49 128.86,69.66 120.92,74.25 112.98,69.66 112.98,60.49 120.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="145.86,60.49 145.86,69.66 137.92,74.25 129.98,69.66 129.98,60.49 137.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="162.86,60.49 162.86,69.66 154.92,74.25 146.98,69.66 146.98,60.49 154.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="179.86,60.49 179.86,69.66 171.92,74.25 163.98,69.66 163.98,60.49 171.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="196.86,60.49 196.86,69.66 188.92,74.25 180.98,69.66 180.98,60.49 188.92,55.91" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="9.05" y="81.48" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">5</text>
+<polygon points="35.36,74.70 35.36,83.86 27.42,88.45 19.48,83.86 19.48,74.70 27.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="52.36,74.70 52.36,83.86 44.42,88.45 36.48,83.86 36.48,74.70 44.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="69.36,74.70 69.36,83.86 61.42,88.45 53.48,83.86 53.48,74.70 61.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="86.36,74.70 86.36,83.86 78.42,88.45 70.48,83.86 70.48,74.70 78.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="103.36,74.70 103.36,83.86 95.42,88.45 87.48,83.86 87.48,74.70 95.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="120.36,74.70 120.36,83.86 112.42,88.45 104.48,83.86 104.48,74.70 112.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="137.36,74.70 137.36,83.86 129.42,88.45 121.48,83.86 121.48,74.70 129.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="154.36,74.70 154.36,83.86 146.42,88.45 138.48,83.86 138.48,74.70 146.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="171.36,74.70 171.36,83.86 163.42,88.45 155.48,83.86 155.48,74.70 163.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="188.36,74.70 188.36,83.86 180.42,88.45 172.48,83.86 172.48,74.70 180.42,70.11" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="17.55" y="95.68" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">6</text>
+<polygon points="43.86,88.90 43.86,98.07 35.92,102.65 27.98,98.07 27.98,88.90 35.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="60.86,88.90 60.86,98.07 52.92,102.65 44.98,98.07 44.98,88.90 52.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="77.86,88.90 77.86,98.07 69.92,102.65 61.98,98.07 61.98,88.90 69.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="94.86,88.90 94.86,98.07 86.92,102.65 78.98,98.07 78.98,88.90 86.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="111.86,88.90 111.86,98.07 103.92,102.65 95.98,98.07 95.98,88.90 103.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="128.86,88.90 128.86,98.07 120.92,102.65 112.98,98.07 112.98,88.90 120.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="145.86,88.90 145.86,98.07 137.92,102.65 129.98,98.07 129.98,88.90 137.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="162.86,88.90 162.86,98.07 154.92,102.65 146.98,98.07 146.98,88.90 154.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="179.86,88.90 179.86,98.07 171.92,102.65 163.98,98.07 163.98,88.90 171.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="196.86,88.90 196.86,98.07 188.92,102.65 180.98,98.07 180.98,88.90 188.92,84.31" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="9.05" y="109.89" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">7</text>
+<polygon points="35.36,103.10 35.36,112.27 27.42,116.85 19.48,112.27 19.48,103.10 27.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="52.36,103.10 52.36,112.27 44.42,116.85 36.48,112.27 36.48,103.10 44.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="69.36,103.10 69.36,112.27 61.42,116.85 53.48,112.27 53.48,103.10 61.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="86.36,103.10 86.36,112.27 78.42,116.85 70.48,112.27 70.48,103.10 78.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="103.36,103.10 103.36,112.27 95.42,116.85 87.48,112.27 87.48,103.10 95.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="120.36,103.10 120.36,112.27 112.42,116.85 104.48,112.27 104.48,103.10 112.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="137.36,103.10 137.36,112.27 129.42,116.85 121.48,112.27 121.48,103.10 129.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="154.36,103.10 154.36,112.27 146.42,116.85 138.48,112.27 138.48,103.10 146.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="171.36,103.10 171.36,112.27 163.42,116.85 155.48,112.27 155.48,103.10 163.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="188.36,103.10 188.36,112.27 180.42,116.85 172.48,112.27 172.48,103.10 180.42,98.52" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="17.55" y="124.09" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">8</text>
+<polygon points="43.86,117.30 43.86,126.47 35.92,131.06 27.98,126.47 27.98,117.30 35.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="60.86,117.30 60.86,126.47 52.92,131.06 44.98,126.47 44.98,117.30 52.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="77.86,117.30 77.86,126.47 69.92,131.06 61.98,126.47 61.98,117.30 69.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="94.86,117.30 94.86,126.47 86.92,131.06 78.98,126.47 78.98,117.30 86.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="111.86,117.30 111.86,126.47 103.92,131.06 95.98,126.47 95.98,117.30 103.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="128.86,117.30 128.86,126.47 120.92,131.06 112.98,126.47 112.98,117.30 120.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="145.86,117.30 145.86,126.47 137.92,131.06 129.98,126.47 129.98,117.30 137.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="162.86,117.30 162.86,126.47 154.92,131.06 146.98,126.47 146.98,117.30 154.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="179.86,117.30 179.86,126.47 171.92,131.06 163.98,126.47 163.98,117.30 171.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="196.86,117.30 196.86,126.47 188.92,131.06 180.98,126.47 180.98,117.30 188.92,112.72" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="9.05" y="138.29" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">9</text>
+<polygon points="35.36,131.51 35.36,140.68 27.42,145.26 19.48,140.68 19.48,131.51 27.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="52.36,131.51 52.36,140.68 44.42,145.26 36.48,140.68 36.48,131.51 44.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="69.36,131.51 69.36,140.68 61.42,145.26 53.48,140.68 53.48,131.51 61.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="86.36,131.51 86.36,140.68 78.42,145.26 70.48,140.68 70.48,131.51 78.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="103.36,131.51 103.36,140.68 95.42,145.26 87.48,140.68 87.48,131.51 95.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="120.36,131.51 120.36,140.68 112.42,145.26 104.48,140.68 104.48,131.51 112.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="137.36,131.51 137.36,140.68 129.42,145.26 121.48,140.68 121.48,131.51 129.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="154.36,131.51 154.36,140.68 146.42,145.26 138.48,140.68 138.48,131.51 146.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="171.36,131.51 171.36,140.68 163.42,145.26 155.48,140.68 155.48,131.51 163.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="188.36,131.51 188.36,140.68 180.42,145.26 172.48,140.68 172.48,131.51 180.42,126.92" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<text x="17.55" y="152.49" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5B3B2E">10</text>
+<polygon points="43.86,145.71 43.86,154.88 35.92,159.46 27.98,154.88 27.98,145.71 35.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="60.86,145.71 60.86,154.88 52.92,159.46 44.98,154.88 44.98,145.71 52.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="77.86,145.71 77.86,154.88 69.92,159.46 61.98,154.88 61.98,145.71 69.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="94.86,145.71 94.86,154.88 86.92,159.46 78.98,154.88 78.98,145.71 86.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="111.86,145.71 111.86,154.88 103.92,159.46 95.98,154.88 95.98,145.71 103.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="128.86,145.71 128.86,154.88 120.92,159.46 112.98,154.88 112.98,145.71 120.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="145.86,145.71 145.86,154.88 137.92,159.46 129.98,154.88 129.98,145.71 137.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="162.86,145.71 162.86,154.88 154.92,159.46 146.98,154.88 146.98,145.71 154.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="179.86,145.71 179.86,154.88 171.92,159.46 163.98,154.88 163.98,145.71 171.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+<polygon points="196.86,145.71 196.86,154.88 188.92,159.46 180.98,154.88 180.98,145.71 188.92,141.13" fill="#FBEDE5" stroke="#DBB4A2" stroke-width="0.35"/>
+</svg></div>
+  <footer>九九乘法棋盤 紙本版 ・ 愛迪樂健康促進團隊</footer>
+</section>
+
+
+<section class="page port cards">
+  <h2>題卡 <span>第 1/4 頁・沿虛線裁切，共 100 張。只練某幾個乘法表時，可只印需要的頁面。</span></h2>
+  <div class="grid"><div class="card"><b>1 × 1</b><small>1 的乘法表</small></div><div class="card"><b>1 × 2</b><small>1 的乘法表</small></div><div class="card"><b>1 × 3</b><small>1 的乘法表</small></div><div class="card"><b>1 × 4</b><small>1 的乘法表</small></div><div class="card"><b>1 × 5</b><small>1 的乘法表</small></div><div class="card"><b>1 × 6</b><small>1 的乘法表</small></div><div class="card"><b>1 × 7</b><small>1 的乘法表</small></div><div class="card"><b>1 × 8</b><small>1 的乘法表</small></div><div class="card"><b>1 × 9</b><small>1 的乘法表</small></div><div class="card"><b>1 × 10</b><small>1 的乘法表</small></div><div class="card"><b>2 × 1</b><small>2 的乘法表</small></div><div class="card"><b>2 × 2</b><small>2 的乘法表</small></div><div class="card"><b>2 × 3</b><small>2 的乘法表</small></div><div class="card"><b>2 × 4</b><small>2 的乘法表</small></div><div class="card"><b>2 × 5</b><small>2 的乘法表</small></div><div class="card"><b>2 × 6</b><small>2 的乘法表</small></div><div class="card"><b>2 × 7</b><small>2 的乘法表</small></div><div class="card"><b>2 × 8</b><small>2 的乘法表</small></div><div class="card"><b>2 × 9</b><small>2 的乘法表</small></div><div class="card"><b>2 × 10</b><small>2 的乘法表</small></div><div class="card"><b>3 × 1</b><small>3 的乘法表</small></div><div class="card"><b>3 × 2</b><small>3 的乘法表</small></div><div class="card"><b>3 × 3</b><small>3 的乘法表</small></div><div class="card"><b>3 × 4</b><small>3 的乘法表</small></div><div class="card"><b>3 × 5</b><small>3 的乘法表</small></div><div class="card"><b>3 × 6</b><small>3 的乘法表</small></div><div class="card"><b>3 × 7</b><small>3 的乘法表</small></div><div class="card"><b>3 × 8</b><small>3 的乘法表</small></div></div>
+  <footer>九九乘法棋盤 紙本版 ・ 題卡</footer>
+</section><section class="page port cards">
+  <h2>題卡 <span>第 2/4 頁・沿虛線裁切，共 100 張。只練某幾個乘法表時，可只印需要的頁面。</span></h2>
+  <div class="grid"><div class="card"><b>3 × 9</b><small>3 的乘法表</small></div><div class="card"><b>3 × 10</b><small>3 的乘法表</small></div><div class="card"><b>4 × 1</b><small>4 的乘法表</small></div><div class="card"><b>4 × 2</b><small>4 的乘法表</small></div><div class="card"><b>4 × 3</b><small>4 的乘法表</small></div><div class="card"><b>4 × 4</b><small>4 的乘法表</small></div><div class="card"><b>4 × 5</b><small>4 的乘法表</small></div><div class="card"><b>4 × 6</b><small>4 的乘法表</small></div><div class="card"><b>4 × 7</b><small>4 的乘法表</small></div><div class="card"><b>4 × 8</b><small>4 的乘法表</small></div><div class="card"><b>4 × 9</b><small>4 的乘法表</small></div><div class="card"><b>4 × 10</b><small>4 的乘法表</small></div><div class="card"><b>5 × 1</b><small>5 的乘法表</small></div><div class="card"><b>5 × 2</b><small>5 的乘法表</small></div><div class="card"><b>5 × 3</b><small>5 的乘法表</small></div><div class="card"><b>5 × 4</b><small>5 的乘法表</small></div><div class="card"><b>5 × 5</b><small>5 的乘法表</small></div><div class="card"><b>5 × 6</b><small>5 的乘法表</small></div><div class="card"><b>5 × 7</b><small>5 的乘法表</small></div><div class="card"><b>5 × 8</b><small>5 的乘法表</small></div><div class="card"><b>5 × 9</b><small>5 的乘法表</small></div><div class="card"><b>5 × 10</b><small>5 的乘法表</small></div><div class="card"><b>6 × 1</b><small>6 的乘法表</small></div><div class="card"><b>6 × 2</b><small>6 的乘法表</small></div><div class="card"><b>6 × 3</b><small>6 的乘法表</small></div><div class="card"><b>6 × 4</b><small>6 的乘法表</small></div><div class="card"><b>6 × 5</b><small>6 的乘法表</small></div><div class="card"><b>6 × 6</b><small>6 的乘法表</small></div></div>
+  <footer>九九乘法棋盤 紙本版 ・ 題卡</footer>
+</section><section class="page port cards">
+  <h2>題卡 <span>第 3/4 頁・沿虛線裁切，共 100 張。只練某幾個乘法表時，可只印需要的頁面。</span></h2>
+  <div class="grid"><div class="card"><b>6 × 7</b><small>6 的乘法表</small></div><div class="card"><b>6 × 8</b><small>6 的乘法表</small></div><div class="card"><b>6 × 9</b><small>6 的乘法表</small></div><div class="card"><b>6 × 10</b><small>6 的乘法表</small></div><div class="card"><b>7 × 1</b><small>7 的乘法表</small></div><div class="card"><b>7 × 2</b><small>7 的乘法表</small></div><div class="card"><b>7 × 3</b><small>7 的乘法表</small></div><div class="card"><b>7 × 4</b><small>7 的乘法表</small></div><div class="card"><b>7 × 5</b><small>7 的乘法表</small></div><div class="card"><b>7 × 6</b><small>7 的乘法表</small></div><div class="card"><b>7 × 7</b><small>7 的乘法表</small></div><div class="card"><b>7 × 8</b><small>7 的乘法表</small></div><div class="card"><b>7 × 9</b><small>7 的乘法表</small></div><div class="card"><b>7 × 10</b><small>7 的乘法表</small></div><div class="card"><b>8 × 1</b><small>8 的乘法表</small></div><div class="card"><b>8 × 2</b><small>8 的乘法表</small></div><div class="card"><b>8 × 3</b><small>8 的乘法表</small></div><div class="card"><b>8 × 4</b><small>8 的乘法表</small></div><div class="card"><b>8 × 5</b><small>8 的乘法表</small></div><div class="card"><b>8 × 6</b><small>8 的乘法表</small></div><div class="card"><b>8 × 7</b><small>8 的乘法表</small></div><div class="card"><b>8 × 8</b><small>8 的乘法表</small></div><div class="card"><b>8 × 9</b><small>8 的乘法表</small></div><div class="card"><b>8 × 10</b><small>8 的乘法表</small></div><div class="card"><b>9 × 1</b><small>9 的乘法表</small></div><div class="card"><b>9 × 2</b><small>9 的乘法表</small></div><div class="card"><b>9 × 3</b><small>9 的乘法表</small></div><div class="card"><b>9 × 4</b><small>9 的乘法表</small></div></div>
+  <footer>九九乘法棋盤 紙本版 ・ 題卡</footer>
+</section><section class="page port cards">
+  <h2>題卡 <span>第 4/4 頁・沿虛線裁切，共 100 張。只練某幾個乘法表時，可只印需要的頁面。</span></h2>
+  <div class="grid"><div class="card"><b>9 × 5</b><small>9 的乘法表</small></div><div class="card"><b>9 × 6</b><small>9 的乘法表</small></div><div class="card"><b>9 × 7</b><small>9 的乘法表</small></div><div class="card"><b>9 × 8</b><small>9 的乘法表</small></div><div class="card"><b>9 × 9</b><small>9 的乘法表</small></div><div class="card"><b>9 × 10</b><small>9 的乘法表</small></div><div class="card"><b>10 × 1</b><small>10 的乘法表</small></div><div class="card"><b>10 × 2</b><small>10 的乘法表</small></div><div class="card"><b>10 × 3</b><small>10 的乘法表</small></div><div class="card"><b>10 × 4</b><small>10 的乘法表</small></div><div class="card"><b>10 × 5</b><small>10 的乘法表</small></div><div class="card"><b>10 × 6</b><small>10 的乘法表</small></div><div class="card"><b>10 × 7</b><small>10 的乘法表</small></div><div class="card"><b>10 × 8</b><small>10 的乘法表</small></div><div class="card"><b>10 × 9</b><small>10 的乘法表</small></div><div class="card"><b>10 × 10</b><small>10 的乘法表</small></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div><div class="card blank"></div></div>
+  <footer>九九乘法棋盤 紙本版 ・ 題卡</footer>
+</section>
+<section class="page port rules">
+  <h1>玩法說明</h1>
+  <p class="sub">邊玩邊學・理解記憶。不需要 3C，一張棋盤、一疊題卡、一支筆就能開始。</p>
+
+  <h3>準備</h3>
+  <ol>
+    <li>棋盤建議護貝（或裝進透明資料夾），這樣可以直接用白板筆在格子上畫記號，擦掉能重複使用，比擺放小棋子好操作許多。</li>
+    <li>印出「題卡」4 頁，裁成 100 張，洗牌後正面朝下疊成一堆。</li>
+    <li>初學者用「棋盤 A」（有答案）；熟練後換「棋盤 B・進階空白版」，先算出來再畫記號。</li>
+  </ol>
+
+  <h3>畫記號的方式</h3>
+  <p>兩人對戰時，玩家 1 一律畫圈圈 ○，玩家 2 一律畫叉叉 ✕，找到答案格子後直接畫上去，不需要棋子也不會被小格子卡住。一人練習則可以用同一支筆打勾，或圈起來即可。護貝面用白板筆最方便，沒有護貝也可以用鉛筆，方便擦掉重來。</p>
+
+  <h3>一人練習</h3>
+  <p>抽一張卡，例如「4 × 6」。在棋盤上找到第 4 排、第 6 列交會的格子，畫上記號。不確定就對照棋盤 A 核對，答錯的卡放回牌堆底再抽一次。牌堆抽完後，把答錯的卡挑出來，明天只練那幾張。</p>
+
+  <h3>兩人對戰（連線賽）</h3>
+  <ol>
+    <li>輪流抽卡、先說出答案，再到棋盤上找到答案格，畫上自己的記號（○ 或 ✕）。</li>
+    <li>答錯或畫錯位置，這回合不能畫記號，換對方。旁邊的人負責核對。</li>
+    <li>誰先讓自己的記號連成一直線 3 個（橫向或斜向都算）就獲勝。想玩久一點可改成 4 個連線，或牌堆抽完後比誰畫得多。</li>
+  </ol>
+
+  <h3>進階變化</h3>
+  <ul>
+    <li><b>只練弱點：</b>只挑「6、7、8 的乘法表」題卡來玩。</li>
+    <li><b>擲骰子出題：</b>用兩顆十面骰，或撲克牌 A〜10 各抽一張決定題目。</li>
+    <li><b>反向問答：</b>一人指著格子的數字（例如 56），對方要說出兩種乘法（7×8、8×7）。</li>
+    <li><b>限時挑戰：</b>計時 3 分鐘，看能答對幾題，每次記錄成績看進步。</li>
+    <li><b>阻擋策略：</b>改用「任何答案相同的格子都可以畫」規則，就能佔住對方快連線的位置。</li>
+  </ul>
+
+  <h3>為什麼用棋盤學乘法</h3>
+  <p>乘法表不是 81 個獨立的數字，而是一張有規律的地圖。在棋盤上找位置時，孩子會自然看見「同一排每次多加一個 4」、「7×8 和 8×7 位置對稱」。靠理解記住的，忘了也算得回來；靠死背記住的，忘了就沒了。</p>
+
+  <div class="box"><b>線上版</b>：手機、平板、電腦都能玩，有計時、音效、擲骰與錯題記錄。同一套規則，紙本與網頁可以交替使用。</div>
+  <footer>九九乘法棋盤 紙本版 ・ 愛迪樂健康促進團隊</footer>
+</section>
+
+</body></html>
